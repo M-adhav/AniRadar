@@ -1874,3 +1874,6 @@ footer span:first-child {
 }
 /* netlify-safe-pad */
 @media (max-width: 768px) { body { padding-bottom: 56px; } }
+
+/* netlify-nav-lift */
+@media (max-width: 768px) { .bottom-nav, nav[class*='nav'] { bottom: 44px !important; } }
