@@ -1872,3 +1872,5 @@ footer span:first-child {
   flex-wrap: wrap;
   gap: 10px;
 }
+/* netlify-safe-pad */
+@media (max-width: 768px) { body { padding-bottom: 56px; } }
