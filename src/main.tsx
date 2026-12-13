@@ -1,3 +1,4 @@
+if ((window as any).Capacitor?.isNativePlatform?.()) { document.documentElement.classList.add('plt-capacitor'); }
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
