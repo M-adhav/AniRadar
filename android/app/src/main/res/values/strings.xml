@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AniRadar</string>
+    <string name="title_activity_main">AniRadar</string>
+    <string name="package_name">com.aniradar.app</string>
+    <string name="custom_url_scheme">com.aniradar.app</string>
+</resources>

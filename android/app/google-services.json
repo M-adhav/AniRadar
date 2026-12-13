@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "210657545724",
+    "project_id": "aniradar-52f9d",
+    "storage_bucket": "aniradar-52f9d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:210657545724:android:9b4185116c685428dd3679",
+        "android_client_info": {
+          "package_name": "com.aniradar.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "210657545724-7oid5bj7mv8ccol5iqah5js2dukqk2sj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBm3FVKYrYpSPjQcmhr0wWGvvHbZHwfDu0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "210657545724-7oid5bj7mv8ccol5iqah5js2dukqk2sj.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
