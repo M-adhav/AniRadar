@@ -1,4 +1,4 @@
-const CACHE = 'aniradar-v1'
+const CACHE = 'aniradar-v202'
 
 self.addEventListener('install', () => {
     self.skipWaiting()
