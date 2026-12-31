@@ -4,8 +4,8 @@ import { BrandMark } from './Icons.tsx'
 import { LanguageSelect, useI18n } from './i18n.tsx'
 
 // Keep in sync with android/app/build.gradle versionCode & versionName
-export const APP_VERSION_CODE = 4
-export const APP_VERSION_NAME = '2.2.0'
+export const APP_VERSION_CODE = 5
+export const APP_VERSION_NAME = '2.2.1'
 
 const VERSION_URL = 'https://aniradar-app.vercel.app/version.json'
 const UPDATE_CACHE_KEY = 'aniradar-required-update'
