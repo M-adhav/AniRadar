@@ -3,7 +3,8 @@
 Android anime release tracker and sequel notifier powered by AniList, Capacitor, and Firebase Cloud Messaging.
 
 [![GitHub Release](https://img.shields.io/github/v/release/M-adhav/AniRadar?label=Download%20APK&color=2ea44f)](https://github.com/M-adhav/AniRadar/releases/latest)
-[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Web-blue)](https://meek-basbousa-7288bb.netlify.app)
+[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Web-blue)](https://aniradar-app.vercel.app)
+[![Download Site](https://img.shields.io/badge/Website-aniradar--download-e5484d)](https://aniradar-download.vercel.app)
 
 ## Features
 
@@ -14,7 +15,7 @@ Android anime release tracker and sequel notifier powered by AniList, Capacitor,
 
 ## Download & Install
 
-1. Download the latest `AniRadar.apk` from the [Releases page](https://github.com/M-adhav/AniRadar/releases/latest) or the [AniRadar web portal](https://meek-basbousa-7288bb.netlify.app).
+1. Download the latest `AniRadar.apk` from the [download website](https://aniradar-download.vercel.app) or the [Releases page](https://github.com/M-adhav/AniRadar/releases/latest) — or use the [web app](https://aniradar-app.vercel.app) directly.
 2. Open the APK on your Android device and allow **Install from unknown sources** if prompted.
 3. Sign in inside the app, open **Profile**, and tap **Turn on** under Notifications to register your device for push alerts.
 
