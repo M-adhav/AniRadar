@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/check-radar.mjs": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    }
+  },
+  "schedules": {
+    "check-radar": {
+      "schedule": "*/30 * * * *",
+      "function": "api/check-radar"
+    }
+  }
+}
