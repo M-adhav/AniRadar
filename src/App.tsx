@@ -1594,27 +1594,33 @@ function App() {
 
             return (
               <div className="discover-card" key={item.id}>
-                <div className="discover-poster">
-                  {item.cover ? <img src={item.cover} alt="" /> : <PosterIcon size={22} />}
-                </div>
+                <button
+                  type="button"
+                  className="discover-open"
+                  onClick={() => openPreview(item)}
+                >
+                  <div className="discover-poster">
+                    {item.cover ? <img src={item.cover} alt="" /> : <PosterIcon size={22} />}
+                  </div>
 
-                <span className="discover-title">{item.title}</span>
-                <div className="discover-meta-row">
-                  <span className="discover-meta">
-                    {[
-                      item.format ? item.format.replace('_', ' ') : null,
-                      item.startDate?.year ?? 'TBA',
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </span>
-                  {scoreLabel(item) && (
-                    <span className="discover-score">
-                      <StarIcon size={10} />
-                      {scoreLabel(item)}
+                  <span className="discover-title">{item.title}</span>
+                  <div className="discover-meta-row">
+                    <span className="discover-meta">
+                      {[
+                        item.format ? item.format.replace('_', ' ') : null,
+                        item.startDate?.year ?? 'TBA',
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
                     </span>
-                  )}
-                </div>
+                    {scoreLabel(item) && (
+                      <span className="discover-score">
+                        <StarIcon size={10} />
+                        {scoreLabel(item)}
+                      </span>
+                    )}
+                  </div>
+                </button>
 
                 <button
                   className="discover-add"

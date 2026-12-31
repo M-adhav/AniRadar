@@ -2443,3 +2443,24 @@ footer span:first-child {
   opacity: 0.6;
   cursor: default;
 }
+
+
+.discover-open {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.discover-open:hover .discover-poster {
+  border-color: #52525b;
+}
+
+.discover-open:hover .discover-title {
+  color: #ffffff;
+}
