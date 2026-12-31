@@ -1,16 +1,18 @@
-import admin from 'firebase-admin'
+import { cert, getApps, initializeApp } from 'firebase-admin/app'
+import { getFirestore } from 'firebase-admin/firestore'
+import { getMessaging } from 'firebase-admin/messaging'
 import { handleSchedule } from '@vercel/schedules'
 
 function getFirebase() {
-  if (!admin.apps.length) {
+  if (getApps().length === 0) {
     const raw = process.env.FIREBASE_SERVICE_ACCOUNT
     if (!raw) throw new Error('Missing FIREBASE_SERVICE_ACCOUNT env var')
     const serviceAccount = JSON.parse(raw)
-    admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount),
+    initializeApp({
+      credential: cert(serviceAccount),
     })
   }
-  return { db: admin.firestore(), messaging: admin.messaging() }
+  return { db: getFirestore(), messaging: getMessaging() }
 }
 
 const ANILIST_QUERY = `
