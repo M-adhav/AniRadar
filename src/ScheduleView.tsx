@@ -156,7 +156,7 @@ type Props = {
   ownedIds: Set<number>
   adding: boolean
   onAdd: (anime: ScheduleMedia) => void
-  onOpen: (id: number) => void
+  onOpen: (anime: ScheduleMedia) => void
 }
 
 export default function ScheduleView({ ownedIds, adding, onAdd, onOpen }: Props) {
@@ -288,12 +288,11 @@ export default function ScheduleView({ ownedIds, adding, onAdd, onOpen }: Props)
 
             return (
               <div
-                className={`anime-card schedule-row${added ? ' clickable' : ''}`}
+                className="anime-card schedule-row clickable"
                 key={entry.id}
                 onClick={(event) => {
-                  if (!added) return
                   if ((event.target as HTMLElement).closest('button')) return
-                  onOpen(entry.media.id)
+                  onOpen(entry.media)
                 }}
               >
                 <span className="schedule-time">{timeLabel}</span>

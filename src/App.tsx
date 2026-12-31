@@ -833,6 +833,7 @@ function App() {
   const [discoverTry, setDiscoverTry] = useState(0)
   const [discoverMode, setDiscoverMode] = useState<'catalog' | 'schedule'>('catalog')
   const [detailId, setDetailId] = useState<number | null>(null)
+  const [previewAnime, setPreviewAnime] = useState<Anime | null>(null)
   const [notifyOn, setNotifyOn] = useState(
     () => canNotify && localStorage.getItem(NOTIFY_KEY) === '1',
   )
@@ -849,6 +850,7 @@ function App() {
     const onBack = (event: PopStateEvent) => {
       const state = event.state as { folder?: number } | null
       setDetailId(null)
+      setPreviewAnime(null)
       setOpenSeries(state?.folder ?? null)
     }
     window.addEventListener('popstate', onBack)
@@ -1296,8 +1298,20 @@ function App() {
     }
   }
   function openDetail(id: number) {
+    setPreviewAnime(null)
     setDetailId(id)
     window.history.pushState({ detail: id }, '')
+  }
+
+  function openPreview(anime: Anime) {
+    const saved = animeList.find((item) => item.id === anime.id)
+    if (saved) {
+      openDetail(saved.id)
+      return
+    }
+    setPreviewAnime(anime)
+    setDetailId(anime.id)
+    window.history.pushState({ detail: anime.id }, '')
   }
 
   function closeDetail() {
@@ -1408,7 +1422,9 @@ function App() {
   const detail =
     detailId === null
       ? null
-      : (animeList.find((anime) => anime.id === detailId) ?? null)
+      : (animeList.find((anime) => anime.id === detailId) ??
+          (previewAnime?.id === detailId ? previewAnime : null))
+  const detailInList = detail !== null && animeList.some((item) => item.id === detail.id)
 
   // Home page lists
   const watchingNow = animeList
@@ -1441,6 +1457,7 @@ function App() {
     setPage(next)
     setOpenSeries(null)
     setDetailId(null)
+    setPreviewAnime(null)
   }
 
   const openFolder =
@@ -1847,6 +1864,9 @@ function App() {
             watch={watchOf(detail)}
             onWatch={(watch) => setWatch(detail.id, watch)}
             onBack={closeDetail}
+            inList={detailInList}
+            adding={adding}
+            onAdd={() => addAnime(detail)}
           />
         ) : (
           <>
@@ -2244,7 +2264,7 @@ function App() {
                       ownedIds={new Set(animeList.map((anime) => anime.id))}
                       adding={adding}
                       onAdd={(item) => addAnime(item)}
-                      onOpen={(id) => openDetail(id)}
+                      onOpen={(item) => openPreview(item)}
                     />
                   ) : (
                   <div className="discover">

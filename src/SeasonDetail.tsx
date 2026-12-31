@@ -16,6 +16,9 @@ type Props = {
     watch: Watch
     onWatch: (watch: Watch) => void
     onBack: () => void
+    inList?: boolean
+    adding?: boolean
+    onAdd?: () => void
 }
 
 export default function SeasonDetail({
@@ -31,6 +34,9 @@ export default function SeasonDetail({
     watch,
     onWatch,
     onBack,
+    inList = true,
+    adding = false,
+    onAdd,
 }: Props) {
     const { t } = useI18n()
 
@@ -71,17 +77,27 @@ export default function SeasonDetail({
                             </span>
                         )}
 
-                        <select
-                            className={`watch-select ${watch}`}
-                            value={watch}
-                            onChange={(event) => onWatch(event.target.value as Watch)}
-                        >
-                            {watchOptions.map((option) => (
-                                <option key={option.id} value={option.id}>
-                                    {option.label}
-                                </option>
-                            ))}
-                        </select>
+                        {inList ? (
+                            <select
+                                className={`watch-select ${watch}`}
+                                value={watch}
+                                onChange={(event) => onWatch(event.target.value as Watch)}
+                            >
+                                {watchOptions.map((option) => (
+                                    <option key={option.id} value={option.id}>
+                                        {option.label}
+                                    </option>
+                                ))}
+                            </select>
+                        ) : onAdd ? (
+                            <button
+                                className="detail-add-btn"
+                                disabled={adding}
+                                onClick={onAdd}
+                            >
+                                {adding ? t.adding : t.add}
+                            </button>
+                        ) : null}
                     </div>
                 </div>
             </div>

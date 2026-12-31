@@ -2422,3 +2422,24 @@ footer span:first-child {
     font-size: 11.5px;
   }
 }
+
+
+.detail-add-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--text);
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+.detail-add-btn:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.detail-add-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
