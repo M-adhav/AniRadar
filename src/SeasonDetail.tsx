@@ -1,3 +1,5 @@
+import { ArrowLeftIcon, PosterIcon, StarIcon } from './Icons.tsx'
+
 type Watch = 'watching' | 'planned' | 'completed'
 
 type Props = {
@@ -49,12 +51,13 @@ export default function SeasonDetail({
     return (
         <div className="detail">
             <button className="back-button" onClick={onBack}>
-                ← Back
+                <ArrowLeftIcon size={14} />
+                Back
             </button>
 
             <div className="detail-head">
                 <div className="detail-cover">
-                    {cover ? <img src={cover} alt="" /> : <span>✦</span>}
+                    {cover ? <img src={cover} alt="" /> : <PosterIcon size={24} />}
                 </div>
 
                 <div className="detail-info">
@@ -62,7 +65,12 @@ export default function SeasonDetail({
                     <p>{info}</p>
 
                     <div className="detail-badges">
-                        {rating && <span className="rating">{rating}</span>}
+                        {rating && (
+                            <span className="rating">
+                                <StarIcon size={11} />
+                                {rating}
+                            </span>
+                        )}
 
                         <select
                             className={`watch-select ${watch}`}
@@ -97,7 +105,7 @@ export default function SeasonDetail({
 
             {description && (
                 <div className="detail-block">
-                    <h3>About this season</h3>
+                    <h3>Synopsis</h3>
                     <p className="detail-desc">{description}</p>
                 </div>
             )}

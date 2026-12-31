@@ -6,6 +6,7 @@ import {
     signInWithGoogle,
     signUpWithEmail,
 } from './firebase.ts'
+import { CloseIcon } from './Icons.tsx'
 
 type Props = {
     onClose: () => void
@@ -78,14 +79,20 @@ export default function LoginModal({ onClose }: Props) {
 
     return (
         <div className="modal-backdrop" onClick={onClose}>
-            <div className="modal" onClick={(event) => event.stopPropagation()}>
-                <button className="modal-close" onClick={onClose} title="Close">
-                    ✕
+            <div
+                className="modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="login-modal-title"
+                onClick={(event) => event.stopPropagation()}
+            >
+                <button className="modal-close" onClick={onClose} title="Close" aria-label="Close">
+                    <CloseIcon size={16} />
                 </button>
 
-                <h3>Save your list</h3>
+                <h3 id="login-modal-title">Sign in</h3>
                 <p className="modal-intro">
-                    Sign in to keep your list safe and the same on all your devices.
+                    Sync your watchlist across devices and receive release alerts.
                 </p>
 
                 <form
