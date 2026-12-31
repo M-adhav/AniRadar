@@ -4,6 +4,7 @@ import { deleteDoc, doc, getDoc, serverTimestamp, setDoc } from 'firebase/firest
 import { auth, db, logOut } from './firebase.ts'
 import LoginModal from './LoginModal.tsx'
 import SeasonDetail from './SeasonDetail.tsx'
+import ScheduleView from './ScheduleView.tsx'
 import { LanguageSelect, useI18n } from './i18n.tsx'
 import {
   ArrowLeftIcon,
@@ -830,6 +831,7 @@ function App() {
   } | null>(null)
   const [discoverError, setDiscoverError] = useState(false)
   const [discoverTry, setDiscoverTry] = useState(0)
+  const [discoverMode, setDiscoverMode] = useState<'catalog' | 'schedule'>('catalog')
   const [detailId, setDetailId] = useState<number | null>(null)
   const [notifyOn, setNotifyOn] = useState(
     () => canNotify && localStorage.getItem(NOTIFY_KEY) === '1',
@@ -1463,6 +1465,12 @@ function App() {
 
   function goToSearch() {
     wantSearch.current = true
+    setDiscoverMode('catalog')
+    switchPage('discover')
+  }
+
+  function goToSchedule() {
+    setDiscoverMode('schedule')
     switchPage('discover')
   }
 
@@ -1854,10 +1862,16 @@ function App() {
                     </p>
                   </div>
 
-                  <button className="home-search" onClick={goToSearch}>
-                    <SearchIcon size={15} />
-                    <span>{t.searchAnimeAdd}</span>
-                  </button>
+                  <div className="home-actions">
+                    <button className="home-search" onClick={goToSearch}>
+                      <SearchIcon size={15} />
+                      <span>{t.searchAnimeAdd}</span>
+                    </button>
+                    <button className="schedule-shortcut" onClick={goToSchedule}>
+                      <span>{t.todaysSchedule}</span>
+                      <ChevronRightIcon size={14} />
+                    </button>
+                  </div>
                 </div>
 
                 {animeList.length === 0 ? (
@@ -2049,6 +2063,25 @@ function App() {
                 </div>
 
                 {page === 'discover' && (
+                  <div className="filters-row sub-tabs">
+                    <div className="tabs">
+                      <button
+                        className={discoverMode === 'catalog' ? 'tab active' : 'tab'}
+                        onClick={() => setDiscoverMode('catalog')}
+                      >
+                        {t.catalog}
+                      </button>
+                      <button
+                        className={discoverMode === 'schedule' ? 'tab active' : 'tab'}
+                        onClick={() => setDiscoverMode('schedule')}
+                      >
+                        {t.schedule}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {page === 'discover' && discoverMode === 'catalog' && (
                   <>
                     <div className="add-form">
                       <span className="input-icon">
@@ -2206,6 +2239,14 @@ function App() {
                     </div>
                   </>
                 ) : page === 'discover' ? (
+                  discoverMode === 'schedule' ? (
+                    <ScheduleView
+                      ownedIds={new Set(animeList.map((anime) => anime.id))}
+                      adding={adding}
+                      onAdd={(item) => addAnime(item)}
+                      onOpen={(id) => openDetail(id)}
+                    />
+                  ) : (
                   <div className="discover">
                     {discoverError ? (
                       <div className="empty-state">
@@ -2242,6 +2283,7 @@ function App() {
                       </>
                     )}
                   </div>
+                  )
                 ) : openFolder ? (
                   <div className="folder-view">
                     <div className="folder-header">

@@ -161,6 +161,16 @@ export type Messages = {
 
   // Footer
   dataVia: string
+
+  // Daily schedule
+  catalog: string
+  schedule: string
+  todaysSchedule: string
+  allAiring: string
+  inMyList: string
+  noAiringToday: string
+  scheduleError: string
+  epShort: (ep: number) => string
 }
 
 const en: Messages = {
@@ -303,6 +313,15 @@ const en: Messages = {
   latestVersion: 'Required',
 
   dataVia: 'Data via AniList',
+
+  catalog: 'Catalog',
+  schedule: 'Schedule',
+  todaysSchedule: "Today's schedule",
+  allAiring: 'All airing',
+  inMyList: 'In my list',
+  noAiringToday: 'No scheduled episodes for this day',
+  scheduleError: 'Could not load release schedule',
+  epShort: (ep) => `EP ${ep}`,
 }
 
 const ja: Messages = {
@@ -434,6 +453,15 @@ const ja: Messages = {
   installedVersion: '現在',
   latestVersion: '必須',
   dataVia: 'データ提供: AniList',
+
+  catalog: 'カタログ',
+  schedule: '週間予定',
+  todaysSchedule: '今日の放送予定',
+  allAiring: 'すべて放送中',
+  inMyList: 'マイリストのみ',
+  noAiringToday: 'この日の放送予定はありません',
+  scheduleError: '予定を読み込めませんでした',
+  epShort: (ep) => `第${ep}話`,
 }
 
 const hi: Messages = {
@@ -564,6 +592,15 @@ const hi: Messages = {
   installedVersion: 'मौजूदा',
   latestVersion: 'ज़रूरी',
   dataVia: 'डेटा: AniList',
+
+  catalog: 'कैटलॉग',
+  schedule: 'शेड्यूल',
+  todaysSchedule: 'आज का शेड्यूल',
+  allAiring: 'सभी एयरिंग',
+  inMyList: 'मेरी लिस्ट में',
+  noAiringToday: 'इस दिन कोई एपिसोड शेड्यूल नहीं है',
+  scheduleError: 'शेड्यूल लोड नहीं हो सका',
+  epShort: (ep) => `EP ${ep}`,
 }
 
 const es: Messages = {
@@ -680,6 +717,15 @@ const es: Messages = {
   installedVersion: 'Instalada',
   latestVersion: 'Requerida',
   dataVia: 'Datos de AniList',
+
+  catalog: 'Catálogo',
+  schedule: 'Horario',
+  todaysSchedule: 'Estrenos de hoy',
+  allAiring: 'Todos',
+  inMyList: 'En mi lista',
+  noAiringToday: 'No hay episodios programados este día',
+  scheduleError: 'No se pudo cargar el horario',
+  epShort: (ep) => `EP ${ep}`,
 }
 
 const pt: Messages = {
@@ -796,6 +842,15 @@ const pt: Messages = {
   installedVersion: 'Instalada',
   latestVersion: 'Necessária',
   dataVia: 'Dados via AniList',
+
+  catalog: 'Catálogo',
+  schedule: 'Agenda',
+  todaysSchedule: 'Estreias de hoje',
+  allAiring: 'Todos',
+  inMyList: 'Na minha lista',
+  noAiringToday: 'Nenhum episódio agendado neste dia',
+  scheduleError: 'Não foi possível carregar a agenda',
+  epShort: (ep) => `EP ${ep}`,
 }
 
 const fr: Messages = {
@@ -912,6 +967,15 @@ const fr: Messages = {
   installedVersion: 'Installée',
   latestVersion: 'Requise',
   dataVia: 'Données via AniList',
+
+  catalog: 'Catalogue',
+  schedule: 'Calendrier',
+  todaysSchedule: 'Sorties du jour',
+  allAiring: 'Tous',
+  inMyList: 'Dans ma liste',
+  noAiringToday: 'Aucun épisode prévu ce jour',
+  scheduleError: 'Impossible de charger le calendrier',
+  epShort: (ep) => `ÉP ${ep}`,
 }
 
 const DICT: Record<Lang, Messages> = { en, ja, hi, es, pt, fr }
