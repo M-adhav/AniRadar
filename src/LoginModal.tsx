@@ -6,48 +6,16 @@ import {
     signInWithGoogle,
     signUpWithEmail,
 } from './firebase.ts'
-import { CloseIcon } from './Icons.tsx'
+import { BrandMark, CloseIcon } from './Icons.tsx'
+import { LanguageSelect, useI18n } from './i18n.tsx'
 
 type Props = {
-    onClose: () => void
+    onClose?: () => void
+    required?: boolean
 }
 
-// Turns Firebase error codes into plain messages
-function explain(error: unknown): string {
-    const code =
-        typeof error === 'object' && error !== null && 'code' in error
-            ? String((error as { code: unknown }).code)
-            : ''
-
-    switch (code) {
-        case 'auth/invalid-credential':
-        case 'auth/wrong-password':
-        case 'auth/user-not-found':
-            return 'Wrong email or password.'
-        case 'auth/email-already-in-use':
-            return 'That email already has an account. Tap Sign in instead.'
-        case 'auth/weak-password':
-            return 'Choose a password with at least 6 characters.'
-        case 'auth/invalid-email':
-        case 'auth/missing-email':
-            return 'That email address does not look right.'
-        case 'auth/missing-password':
-            return 'Enter your password.'
-        case 'auth/too-many-requests':
-            return 'Too many tries. Wait a minute and try again.'
-        case 'auth/network-request-failed':
-            return 'No internet connection.'
-        case 'auth/unauthorized-domain':
-            return 'This website address is not allowed yet. Add it in Firebase: Authentication, Settings, Authorized domains.'
-        case 'auth/popup-closed-by-user':
-        case 'auth/cancelled-popup-request':
-            return ''
-        default:
-            return 'Something went wrong. Please try again.'
-    }
-}
-
-export default function LoginModal({ onClose }: Props) {
+export default function LoginModal({ onClose, required = false }: Props) {
+    const { t } = useI18n()
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [busy, setBusy] = useState(false)
@@ -55,6 +23,40 @@ export default function LoginModal({ onClose }: Props) {
     const [isInfo, setIsInfo] = useState(false)
 
     const onApp = Capacitor.isNativePlatform()
+
+    function explain(error: unknown): string {
+        const code =
+            typeof error === 'object' && error !== null && 'code' in error
+                ? String((error as { code: unknown }).code)
+                : ''
+
+        switch (code) {
+            case 'auth/invalid-credential':
+            case 'auth/wrong-password':
+            case 'auth/user-not-found':
+                return t.errWrongCreds
+            case 'auth/email-already-in-use':
+                return t.errEmailInUse
+            case 'auth/weak-password':
+                return t.errWeakPassword
+            case 'auth/invalid-email':
+            case 'auth/missing-email':
+                return t.errInvalidEmail
+            case 'auth/missing-password':
+                return t.errMissingPassword
+            case 'auth/too-many-requests':
+                return t.errTooManyRequests
+            case 'auth/network-request-failed':
+                return t.noInternet
+            case 'auth/unauthorized-domain':
+                return t.errUnauthorizedDomain
+            case 'auth/popup-closed-by-user':
+            case 'auth/cancelled-popup-request':
+                return ''
+            default:
+                return t.errorGeneric
+        }
+    }
 
     async function run(action: () => Promise<unknown>, success?: string) {
         setBusy(true)
@@ -67,7 +69,7 @@ export default function LoginModal({ onClose }: Props) {
             if (success) {
                 setMessage(success)
                 setIsInfo(true)
-            } else {
+            } else if (onClose) {
                 onClose()
             }
         } catch (error) {
@@ -75,6 +77,92 @@ export default function LoginModal({ onClose }: Props) {
         } finally {
             setBusy(false)
         }
+    }
+
+    const formContent = (
+        <>
+            <form
+                onSubmit={(event) => {
+                    event.preventDefault()
+                    run(() => signInWithEmail(email.trim(), password))
+                }}
+            >
+                <input
+                    type="email"
+                    autoComplete="email"
+                    placeholder={t.email}
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                />
+                <input
+                    type="password"
+                    autoComplete="current-password"
+                    placeholder={t.password}
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                />
+
+                <button className="modal-primary" type="submit" disabled={busy}>
+                    {t.signIn}
+                </button>
+                <button
+                    className="modal-secondary"
+                    type="button"
+                    disabled={busy}
+                    onClick={() => run(() => signUpWithEmail(email.trim(), password))}
+                >
+                    {t.createAccount}
+                </button>
+            </form>
+
+            <button
+                className="modal-link"
+                disabled={busy}
+                onClick={() => run(() => resetPassword(email.trim()), t.resetSent)}
+            >
+                {t.forgotPassword}
+            </button>
+
+            {!onApp && (
+                <>
+                    <div className="modal-divider">
+                        <span>{t.or}</span>
+                    </div>
+
+                    <button
+                        className="modal-google"
+                        disabled={busy}
+                        onClick={() => run(() => signInWithGoogle())}
+                    >
+                        {t.continueWithGoogle}
+                    </button>
+                </>
+            )}
+
+            {message && (
+                <p className={isInfo ? 'modal-info' : 'modal-error'}>{message}</p>
+            )}
+        </>
+    )
+
+    if (required) {
+        return (
+            <div className="gate-screen">
+                <div className="gate-top">
+                    <span className="brand">
+                        <span className="brand-mark"><BrandMark size={22} /></span>
+                        <span>AniRadar</span>
+                    </span>
+                    <LanguageSelect />
+                </div>
+
+                <div className="gate-card modal">
+                    <h1>{t.authGateTitle}</h1>
+                    <p className="modal-intro">{t.authGateSubtitle}</p>
+                    {formContent}
+                </div>
+            </div>
+        )
     }
 
     return (
@@ -86,81 +174,13 @@ export default function LoginModal({ onClose }: Props) {
                 aria-labelledby="login-modal-title"
                 onClick={(event) => event.stopPropagation()}
             >
-                <button className="modal-close" onClick={onClose} title="Close" aria-label="Close">
+                <button className="modal-close" onClick={onClose} title={t.close} aria-label={t.close}>
                     <CloseIcon size={16} />
                 </button>
 
-                <h3 id="login-modal-title">Sign in</h3>
-                <p className="modal-intro">
-                    Sync your watchlist across devices and receive release alerts.
-                </p>
-
-                <form
-                    onSubmit={(event) => {
-                        event.preventDefault()
-                        run(() => signInWithEmail(email.trim(), password))
-                    }}
-                >
-                    <input
-                        type="email"
-                        autoComplete="email"
-                        placeholder="Email"
-                        value={email}
-                        onChange={(event) => setEmail(event.target.value)}
-                    />
-                    <input
-                        type="password"
-                        autoComplete="current-password"
-                        placeholder="Password"
-                        value={password}
-                        onChange={(event) => setPassword(event.target.value)}
-                    />
-
-                    <button className="modal-primary" type="submit" disabled={busy}>
-                        Sign in
-                    </button>
-                    <button
-                        className="modal-secondary"
-                        type="button"
-                        disabled={busy}
-                        onClick={() => run(() => signUpWithEmail(email.trim(), password))}
-                    >
-                        Create account
-                    </button>
-                </form>
-
-                <button
-                    className="modal-link"
-                    disabled={busy}
-                    onClick={() =>
-                        run(
-                            () => resetPassword(email.trim()),
-                            'Password reset email sent. Check your inbox.',
-                        )
-                    }
-                >
-                    Forgot password?
-                </button>
-
-                {!onApp && (
-                    <>
-                        <div className="modal-divider">
-                            <span>or</span>
-                        </div>
-
-                        <button
-                            className="modal-google"
-                            disabled={busy}
-                            onClick={() => run(() => signInWithGoogle())}
-                        >
-                            Continue with Google
-                        </button>
-                    </>
-                )}
-
-                {message && (
-                    <p className={isInfo ? 'modal-info' : 'modal-error'}>{message}</p>
-                )}
+                <h3 id="login-modal-title">{t.signIn}</h3>
+                <p className="modal-intro">{t.authGateSubtitle}</p>
+                {formContent}
             </div>
         </div>
     )

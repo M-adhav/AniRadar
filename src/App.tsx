@@ -4,6 +4,7 @@ import { deleteDoc, doc, getDoc, serverTimestamp, setDoc } from 'firebase/firest
 import { auth, db, logOut } from './firebase.ts'
 import LoginModal from './LoginModal.tsx'
 import SeasonDetail from './SeasonDetail.tsx'
+import { LanguageSelect, useI18n } from './i18n.tsx'
 import {
   ArrowLeftIcon,
   BrandMark,
@@ -809,6 +810,7 @@ function folderStats(folder: Folder) {
 }
 
 function App() {
+  const { t } = useI18n()
   const [animeList, setAnimeList] = useState<Anime[]>(loadAnime)
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<Anime[]>([])
@@ -834,7 +836,6 @@ function App() {
   )
   const [user, setUser] = useState<User | null>(null)
   const [authReady, setAuthReady] = useState(false)
-  const [showLogin, setShowLogin] = useState(false)
   const [synced, setSynced] = useState(false)
   const syncedJson = useRef('')
   const searchRef = useRef<HTMLInputElement>(null)
@@ -1595,7 +1596,7 @@ function App() {
                   disabled={added || adding}
                   onClick={() => addAnime(item)}
                 >
-                  {added ? 'In list' : adding ? 'Adding...' : '+ Add'}
+                  {added ? t.inList : adding ? t.adding : t.add}
                 </button>
               </div>
             )
@@ -1730,7 +1731,11 @@ function App() {
             >
               {WATCH_OPTIONS.map((option) => (
                 <option key={option.id} value={option.id}>
-                  {option.label}
+                  {option.id === 'watching'
+                    ? t.watching
+                    : option.id === 'planned'
+                      ? t.planned
+                      : t.completed}
                 </option>
               ))}
             </select>
@@ -1740,8 +1745,8 @@ function App() {
         <button
           className="remove-button"
           onClick={() => removeAnime(anime.id)}
-          title="Remove anime"
-          aria-label="Remove anime"
+          title={t.remove}
+          aria-label={t.remove}
         >
           <CloseIcon size={14} />
         </button>
@@ -1749,12 +1754,20 @@ function App() {
     )
   }
 
+  if (!authReady) {
+    return (
+      <div className="gate-screen">
+        <p className="gate-loading">{t.checkingSession}</p>
+      </div>
+    )
+  }
+
+  if (!user) {
+    return <LoginModal required />
+  }
+
   return (
     <div className="app">
-      {showLogin && !user && (
-        <LoginModal onClose={() => setShowLogin(false)} />
-      )}
-
       {notice && (
         <div className="toast">{notice}</div>
       )}
@@ -1774,36 +1787,36 @@ function App() {
               onClick={() => switchPage('home')}
             >
               <span className="nav-tab-icon"><HomeIcon size={16} /></span>
-              Home
+              {t.navHome}
             </button>
             <button
               className={page === 'watchlist' ? 'nav-tab active' : 'nav-tab'}
               onClick={() => switchPage('watchlist')}
             >
               <span className="nav-tab-icon"><ListIcon size={16} /></span>
-              Watchlist
+              {t.navWatchlist}
             </button>
             <button
               className={page === 'library' ? 'nav-tab active' : 'nav-tab'}
               onClick={() => switchPage('library')}
             >
               <span className="nav-tab-icon"><GridIcon size={16} /></span>
-              Library
+              {t.navLibrary}
             </button>
             <button
               className={page === 'discover' ? 'nav-tab active' : 'nav-tab'}
               onClick={() => switchPage('discover')}
             >
               <span className="nav-tab-icon"><CompassIcon size={16} /></span>
-              Discover
+              {t.navDiscover}
             </button>
           </nav>
 
           <button
             className={page === 'profile' ? 'profile-button active' : 'profile-button'}
             onClick={() => switchPage('profile')}
-            title="Profile"
-            aria-label="Profile"
+            title={t.profile}
+            aria-label={t.profile}
           >
             {initial || <UserIcon size={15} />}
           </button>
@@ -1829,33 +1842,21 @@ function App() {
           />
         ) : (
           <>
-            {authReady && !user && page !== 'profile' && (
-              <div className="account-bar">
-                <span className="account-text">Sign in to save your list online</span>
-                <button
-                  className="account-button primary"
-                  onClick={() => setShowLogin(true)}
-                >
-                  Sign in
-                </button>
-              </div>
-            )}
-
             {page === 'home' ? (
               <div className="home">
                 <div className="home-top">
                   <div>
-                    <h1>Radar</h1>
+                    <h1>{t.radarTitle}</h1>
                     <p className="home-subtitle">
                       {animeList.length > 0
-                        ? `${allFolders.length} series tracked across ${animeList.length} titles`
-                        : 'Track airing episodes and upcoming seasons'}
+                        ? t.radarCountSub(allFolders.length, animeList.length)
+                        : t.radarEmptySub}
                     </p>
                   </div>
 
                   <button className="home-search" onClick={goToSearch}>
                     <SearchIcon size={15} />
-                    <span>Search anime to add...</span>
+                    <span>{t.searchAnimeAdd}</span>
                   </button>
                 </div>
 
@@ -1864,27 +1865,25 @@ function App() {
                     <div className="empty-icon">
                       <PosterIcon size={20} />
                     </div>
-                    <h3>Nothing tracked yet</h3>
-                    <p>
-                      Add a series from Discover to track airing episodes, countdowns, and new seasons.
-                    </p>
+                    <h3>{t.nothingTracked}</h3>
+                    <p>{t.nothingTrackedSub}</p>
                     <button className="retry-button" onClick={goToSearch}>
-                      Browse anime
+                      {t.browseAnime}
                     </button>
                   </div>
                 ) : (
                   <>
                     <div className="home-stats">
                       <div className="home-stat">
-                        <span>Watching</span>
+                        <span>{t.statWatching}</span>
                         <strong>{watchingNow.length}</strong>
                       </div>
                       <div className="home-stat">
-                        <span>Upcoming</span>
+                        <span>{t.statUpcoming}</span>
                         <strong>{upcomingAll.length}</strong>
                       </div>
                       <div className="home-stat">
-                        <span>New releases</span>
+                        <span>{t.statNew}</span>
                         <strong>{radarNew.length}</strong>
                       </div>
                     </div>
@@ -1905,7 +1904,7 @@ function App() {
                         <span className="up-next-info">
                           <span className="up-next-label">
                             <span className="live-dot"></span>
-                            UP NEXT
+                            {t.upNext}
                           </span>
                           <span className="up-next-title">{upNext.anime.title}</span>
                           <span className="up-next-when">{upNext.label}</span>
@@ -1918,24 +1917,24 @@ function App() {
                     )}
 
                     {renderHomeRow(
-                      'Currently watching',
-                      'Episode progress and next air dates',
+                      t.currentlyWatching,
+                      t.currentlyWatchingNote,
                       watchingNow,
-                      'Nothing is marked as Watching yet. Update a title from your Watchlist or Library.',
+                      t.currentlyWatchingEmpty,
                       'watching',
                     )}
                     {renderHomeRow(
-                      'Releasing soon',
-                      'Upcoming premieres, earliest first',
+                      t.releasingSoon,
+                      t.releasingSoonNote,
                       releasingSoon,
-                      'No upcoming releases in your list.',
+                      t.releasingSoonEmpty,
                       'soon',
                     )}
                     {renderHomeRow(
-                      'New from the radar',
-                      'Sequels and movies recently found for your series',
+                      t.newFromRadar,
+                      t.newFromRadarNote,
                       radarNew,
-                      'Nothing new right now. Checked automatically when you open the app.',
+                      t.newFromRadarEmpty,
                       'new',
                     )}
                   </>
@@ -1949,8 +1948,8 @@ function App() {
                   </div>
 
                   <div className="profile-info">
-                    <h2>{user ? 'Account' : 'Guest'}</h2>
-                    <p>{user ? (user.email ?? 'Signed in') : 'Not signed in'}</p>
+                    <h2>{user ? t.account : t.guest}</h2>
+                    <p>{user ? (user.email ?? t.signedIn) : t.notSignedIn}</p>
                   </div>
                 </div>
 
@@ -1958,40 +1957,44 @@ function App() {
                   <CloudIcon size={15} />
                   {user
                     ? synced
-                      ? 'Synced to your account.'
-                      : 'Connecting to your account...'
-                    : 'Sign in to sync your list across devices.'}
+                      ? t.syncedMsg
+                      : t.connectingMsg
+                    : t.signInSyncMsg}
                 </p>
 
                 <div className="profile-stats">
                   <div className="stat">
                     <strong>{allFolders.length}</strong>
-                    <span>Series</span>
+                    <span>{t.statSeries}</span>
                   </div>
                   <div className="stat">
                     <strong>{animeList.length}</strong>
-                    <span>Titles</span>
+                    <span>{t.statTitles}</span>
                   </div>
                   <div className="stat">
                     <strong>{countWatch('watching')}</strong>
-                    <span>Watching</span>
+                    <span>{t.watching}</span>
                   </div>
                   <div className="stat">
                     <strong>{countWatch('planned')}</strong>
-                    <span>Plan to watch</span>
+                    <span>{t.planned}</span>
                   </div>
                   <div className="stat">
                     <strong>{countWatch('completed')}</strong>
-                    <span>Completed</span>
+                    <span>{t.completed}</span>
                   </div>
                 </div>
 
                 <div className="notify-card">
-                  <h3>Notifications</h3>
+                  <h3>{t.language}</h3>
+                  <p>{t.languageDesc}</p>
+                  <LanguageSelect />
+                </div>
+
+                <div className="notify-card">
+                  <h3>{t.notifications}</h3>
                   <p>
-                    {user
-                      ? 'Alerts for airing episodes, premieres, new seasons, and release date changes.'
-                      : 'Reminders for airing episodes and premieres. Sign in for sequel and date-change alerts.'}
+                    {user ? t.notificationsDescSignedIn : t.notificationsDescGuest}
                   </p>
 
                   {canNotify ? (
@@ -2002,28 +2005,19 @@ function App() {
                         }
                         onClick={toggleNotifications}
                       >
-                        {notifyOn ? 'Turn off' : 'Turn on'}
+                        {notifyOn ? t.turnOff : t.turnOn}
                       </button>
                     </div>
                   ) : (
                     <p className="notify-note">
-                      Available in the Android app.
+                      {t.notificationsAndroidOnly}
                     </p>
                   )}
                 </div>
 
-                {user ? (
-                  <button className="account-button" onClick={handleSignOut}>
-                    Sign out
-                  </button>
-                ) : (
-                  <button
-                    className="account-button primary"
-                    onClick={() => setShowLogin(true)}
-                  >
-                    Sign in
-                  </button>
-                )}
+                <button className="account-button" onClick={handleSignOut}>
+                  {t.signOut}
+                </button>
               </section>
             ) : (
               <section className="page-section">
@@ -2031,25 +2025,25 @@ function App() {
                   <div>
                     <h1>
                       {page === 'watchlist'
-                        ? 'Watchlist'
+                        ? t.watchlistTitle
                         : page === 'library'
-                          ? 'Library'
-                          : 'Discover'}
+                          ? t.libraryTitle
+                          : t.discoverTitle}
                     </h1>
                     <p>
                       {page === 'watchlist'
-                        ? 'Filter and manage every tracked title'
+                        ? t.watchlistSub
                         : page === 'library'
-                          ? 'Grouped by franchise in release order'
-                          : 'Search AniList to add an entire series at once'}
+                          ? t.librarySub
+                          : t.discoverSub}
                     </p>
                   </div>
 
                   {page !== 'discover' && (
                     <span className="header-meta">
                       {page === 'watchlist'
-                        ? `${animeList.length} titles`
-                        : `${allFolders.length} series`}
+                        ? t.titlesCount(animeList.length)
+                        : t.seriesCount(allFolders.length)}
                     </span>
                   )}
                 </div>
@@ -2063,7 +2057,7 @@ function App() {
                       <input
                         type="text"
                         ref={searchRef}
-                        placeholder="Search anime to add..."
+                        placeholder={t.searchAnimeAdd}
                         value={query}
                         onChange={(event) => {
                           setQuery(event.target.value)
@@ -2075,23 +2069,19 @@ function App() {
                     {query.trim().length >= 2 && (
                       <div className="search-results">
                         {adding && (
-                          <p className="search-message">Adding all seasons...</p>
+                          <p className="search-message">{t.addingSeasons}</p>
                         )}
 
                         {searchState === 'loading' && (
-                          <p className="search-message">Searching...</p>
+                          <p className="search-message">{t.searching}</p>
                         )}
 
                         {searchState === 'error' && (
-                          <p className="search-message">
-                            Could not reach AniList. Check your internet and try again.
-                          </p>
+                          <p className="search-message">{t.searchError}</p>
                         )}
 
                         {searchState === 'done' && results.length === 0 && (
-                          <p className="search-message">
-                            No anime found. Check the spelling.
-                          </p>
+                          <p className="search-message">{t.searchNoResults}</p>
                         )}
 
                         {results.map((result) => {
@@ -2124,7 +2114,7 @@ function App() {
                               </span>
 
                               <span className="result-action">
-                                {alreadyAdded ? 'In list' : '+ Add'}
+                                {alreadyAdded ? t.inList : t.add}
                               </span>
                             </button>
                           )
@@ -2145,7 +2135,13 @@ function App() {
                               className={tab === item.id ? 'tab active' : 'tab'}
                               onClick={() => setTab(item.id)}
                             >
-                              {item.label}
+                              {item.id === 'all'
+                                ? t.all
+                                : item.id === 'upcoming'
+                                  ? t.upcoming
+                                  : item.id === 'airing'
+                                    ? t.airing
+                                    : t.finished}
                               <span className="tab-count">{countFor(item.id)}</span>
                             </button>
                           ))}
@@ -2161,7 +2157,13 @@ function App() {
                             className={watchFilter === item.id ? 'chip active' : 'chip'}
                             onClick={() => setWatchFilter(item.id)}
                           >
-                            {item.label}
+                            {item.id === 'any'
+                              ? t.any
+                              : item.id === 'watching'
+                                ? t.watching
+                                : item.id === 'planned'
+                                  ? t.planned
+                                  : t.completed}
                             <span className="tab-count">{countWatch(item.id)}</span>
                           </button>
                         ))}
@@ -2172,7 +2174,7 @@ function App() {
                       <input
                         className="search-input"
                         type="text"
-                        placeholder="Filter watchlist by title..."
+                        placeholder={t.filterWatchlist}
                         value={search}
                         onChange={(event) => setSearch(event.target.value)}
                       />
@@ -2186,19 +2188,15 @@ function App() {
                           </div>
 
                           <h3>
-                            {animeList.length === 0
-                              ? 'Your watchlist is empty'
-                              : 'No matching titles'}
+                            {animeList.length === 0 ? t.watchlistEmpty : t.noMatching}
                           </h3>
 
                           <p>
-                            {animeList.length === 0
-                              ? 'Search in Discover to add anime and start tracking releases.'
-                              : 'Try another status filter or search query.'}
+                            {animeList.length === 0 ? t.watchlistEmptySub : t.noMatchingSub}
                           </p>
                           {animeList.length === 0 && (
                             <button className="retry-button" onClick={goToSearch}>
-                              Browse anime
+                              {t.browseAnime}
                             </button>
                           )}
                         </div>
@@ -2214,8 +2212,8 @@ function App() {
                         <div className="empty-icon">
                           <CompassIcon size={20} />
                         </div>
-                        <h3>Could not load Discover</h3>
-                        <p>Check your internet connection and try again.</p>
+                        <h3>{t.discoverErrorTitle}</h3>
+                        <p>{t.discoverErrorSub}</p>
                         <button
                           className="retry-button"
                           onClick={() => {
@@ -2223,22 +2221,22 @@ function App() {
                             setDiscoverTry((count) => count + 1)
                           }}
                         >
-                          Try again
+                          {t.tryAgain}
                         </button>
                       </div>
                     ) : discover === null ? (
-                      <p className="search-message">Loading catalog...</p>
+                      <p className="search-message">{t.loading}</p>
                     ) : (
                       <>
-                        {renderRow('Trending now', 'Popular on AniList right now', discover.trending)}
+                        {renderRow(t.trendingNow, t.trendingNote, discover.trending)}
                         {renderRow(
-                          'Airing this season',
+                          t.airingThisSeason,
                           `${currentSeason().season.charAt(0)}${currentSeason().season.slice(1).toLowerCase()} ${currentSeason().year}`,
                           discover.airing,
                         )}
                         {renderRow(
-                          'Most anticipated',
-                          'Upcoming titles with the most follows',
+                          t.mostAnticipated,
+                          t.mostAnticipatedNote,
                           discover.upcoming,
                         )}
                       </>
@@ -2249,22 +2247,19 @@ function App() {
                     <div className="folder-header">
                       <button className="back-button" onClick={closeFolder}>
                         <ArrowLeftIcon size={14} />
-                        Library
+                        {t.library}
                       </button>
 
                       <div className="folder-title">
                         <h3>{openFolder.title}</h3>
-                        <p>
-                          {openFolder.seasons.length}{' '}
-                          {openFolder.seasons.length === 1 ? 'title' : 'titles'}
-                        </p>
+                        <p>{t.titlesCount(openFolder.seasons.length)}</p>
                       </div>
 
                       <button
                         className="folder-remove"
                         onClick={() => removeSeries(openFolder)}
                       >
-                        Remove all
+                        {t.removeAll}
                       </button>
                     </div>
 
@@ -2278,7 +2273,7 @@ function App() {
                       <input
                         className="search-input"
                         type="text"
-                        placeholder="Filter library by series..."
+                        placeholder={t.filterLibrary}
                         value={librarySearch}
                         onChange={(event) => setLibrarySearch(event.target.value)}
                       />
@@ -2291,19 +2286,15 @@ function App() {
                         </div>
 
                         <h3>
-                          {animeList.length === 0
-                            ? 'Your library is empty'
-                            : 'No series found'}
+                          {animeList.length === 0 ? t.libraryEmpty : t.noSeriesFound}
                         </h3>
 
                         <p>
-                          {animeList.length === 0
-                            ? 'Add an anime from Discover and all its seasons are grouped here.'
-                            : 'Try searching with another title.'}
+                          {animeList.length === 0 ? t.libraryEmptySub : t.noSeriesFoundSub}
                         </p>
                         {animeList.length === 0 && (
                           <button className="retry-button" onClick={goToSearch}>
-                            Browse anime
+                            {t.browseAnime}
                           </button>
                         )}
                       </div>
@@ -2339,11 +2330,10 @@ function App() {
                               <span className="folder-info">
                                 <span className="folder-name">{folder.title}</span>
                                 <span className="folder-meta">
-                                  {folder.seasons.length}{' '}
-                                  {folder.seasons.length === 1 ? 'title' : 'titles'}
+                                  {t.titlesCount(folder.seasons.length)}
                                   {stats.score ? ` · ${stats.score}` : ''}
                                   {stats.watching > 0
-                                    ? ` · ${stats.watching} watching`
+                                    ? ` · ${stats.watching} ${t.watching.toLowerCase()}`
                                     : ''}
                                 </span>
                                 {stats.next && (
@@ -2364,7 +2354,7 @@ function App() {
 
         <footer>
           <span>ANIRADAR</span>
-          <span>Data via AniList</span>
+          <span>{t.dataVia}</span>
         </footer>
       </main>
     </div>
