@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f0f10" />
+  <meta name="description" content="Download AniRadar for Android — lightweight anime release tracker with episode countdowns, franchise grouping, and sequel alerts." />
+  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/M-adhav/AniRadar@main/aniradar-download-site/icon-192.png" />
+  <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/M-adhav/AniRadar@main/aniradar-download-site/icon-192.png" />
+  <title>AniRadar for Android — Download</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --surface: #161618;
+      --surface-hover: #1d1d20;
+      --border: #252529;
+      --border-strong: #34343a;
+      --text: #ededef;
+      --text-secondary: #a1a1a8;
+      --text-muted: #71717a;
+      --accent: #e5484d;
+      --font-display: 'Bricolage Grotesque', 'DM Sans', sans-serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 60px;
+      padding: 0 max(20px, calc((100% - 960px) / 2));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #0f0f10eb;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .topbar-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .topbar-links a:hover {
+      color: var(--text);
+    }
+
+    /* Layout */
+    main {
+      width: min(100% - 40px, 960px);
+      margin: 0 auto;
+      padding-top: 48px;
+    }
+
+    /* Hero split */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 48px;
+      align-items: center;
+      padding-bottom: 52px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 14px 0 16px;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+    }
+
+    .lead {
+      max-width: 46ch;
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 15.5px;
+      line-height: 1.6;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border: 1px solid var(--text);
+      border-radius: 7px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: #ffffff;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: #52525b;
+    }
+
+    .specs {
+      margin-top: 16px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.6;
+    }
+
+    .hero-phone {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: min(100%, 260px);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      background: var(--surface);
+      padding: 6px;
+    }
+
+    .phone-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head span {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    /* Features ledger */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--border);
+    }
+
+    .feature {
+      padding: 20px;
+      background: var(--surface);
+    }
+
+    .feature-num {
+      display: block;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .feature h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    /* Screenshots gallery */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .shot {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .shot-frame {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .shot-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .shot figcaption {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    /* Install steps */
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .steps li {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      padding: 15px 4px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .steps strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Bottom download strip */
+    .final-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px 0;
+    }
+
+    .final-cta h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .final-cta p {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Footer */
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 0 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Responsive */
+    @media (max-width: 740px) {
+      main {
+        width: min(100% - 32px, 960px);
+        padding-top: 32px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding-bottom: 36px;
+      }
+
+      .hero-phone {
+        order: -1;
+      }
+
+      .phone-frame {
+        width: 210px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .shots-grid {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 74%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+
+      .shots-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .final-cta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .final-cta .btn-primary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-width="1.75" stroke-opacity="0.28" />
+        <path d="M12 2.75A9.25 9.25 0 0 1 21.25 12" stroke="#e5484d" stroke-width="2" stroke-linecap="round" />
+        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.5" />
+        <circle cx="12" cy="12" r="2.25" fill="#e5484d" />
+      </svg>
+      <span>AniRadar</span>
+    </a>
+
+    <nav class="topbar-links" aria-label="Site links">
+      <a href="https://meek-basbousa-7288bb.netlify.app" target="_blank" rel="noopener">Web app</a>
+      <a href="https://github.com/M-adhav/AniRadar" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          ANDROID · v2.1.0 · FREE
+        </span>
+        <h1>Track every episode and upcoming season.</h1>
+        <p class="lead">
+          A lightweight anime release tracker by kairo Studios. Powered by AniList — no ads, no clutter, and automatic sequel detection.
+        </p>
+
+        <div class="cta-row">
+          <a
+            class="btn-primary"
+            href="https://github.com/M-adhav/AniRadar/releases/latest/download/AniRadar.apk"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4" />
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            Download APK (v2.1.0)
+          </a>
+
+          <a class="btn-secondary" href="https://meek-basbousa-7288bb.netlify.app" target="_blank" rel="noopener">
+            Open web app
+          </a>
+        </div>
+
+        <p class="specs">
+          25.4 MB · Android 7.0+ · com.aniradar.app · Signed release
+        </p>
+      </div>
+
+      <div class="hero-phone">
+        <div class="phone-frame">
+          <img src="https://cdn.jsdelivr.net/gh/M-adhav/AniRadar@main/aniradar-download-site/screenshots/discover.png" alt="AniRadar Discover screen on Android" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Inside the app</h2>
+        <span>v2.1.0 preview</span>
+      </div>
+
+      <div class="shots-grid">
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="https://cdn.jsdelivr.net/gh/M-adhav/AniRadar@main/aniradar-download-site/screenshots/discover.png" alt="Discover trending and seasonal anime" />
+          </div>
+          <figcaption>01 · Discover</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="https://cdn.jsdelivr.net/gh/M-adhav/AniRadar@main/aniradar-download-site/screenshots/home.png" alt="Home radar screen" />
+          </div>
+          <figcaption>02 · Radar</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="shot-frame">
+            <img src="https://cdn.jsdelivr.net/gh/M-adhav/AniRadar@main/aniradar-download-site/screenshots/library.png" alt="Library grouped by franchise" />
+          </div>
+          <figcaption>03 · Library</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>What it does</h2>
+        <span>No ads · No IAP</span>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature">
+          <span class="feature-num">01</span>
+          <h3>Franchise grouping</h3>
+          <p>Add a single anime and every related season, movie, OVA, and special is pulled in and sorted in release order.</p>
+        </div>
+
+        <div class="feature">
+          <span class="feature-num">02</span>
+          <h3>Episode countdowns</h3>
+          <p>See released episode counts alongside live countdown timers for the next airing episode or premiere date.</p>
+        </div>
+
+        <div class="feature">
+          <span class="feature-num">03</span>
+          <h3>Automatic sequel radar</h3>
+          <p>Checks AniList whenever you open the app to surface newly announced sequels, movies, and release date changes.</p>
+        </div>
+
+        <div class="feature">
+          <span class="feature-num">04</span>
+          <h3>Sync &amp; notifications</h3>
+          <p>Optional account sign-in keeps your list synced across Android and web, with local and push alerts for releases.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>How to install</h2>
+        <span>Sideload APK</span>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <span class="step-num">01</span>
+          <span>Tap <strong>Download APK (v2.1.0)</strong> above to save <strong>AniRadar.apk</strong> directly from GitHub Releases.</span>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <span>Open the downloaded file on your phone. If Android prompts you, enable <strong>Install from unknown sources</strong> for your browser.</span>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <span>Tap <strong>Install</strong> and open AniRadar. Sign in optionally to sync your watchlist and enable announcement alerts.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="final-cta">
+      <div>
+        <h2>Ready to install?</h2>
+        <p>Direct signed APK hosted on GitHub Releases — always the latest build.</p>
+      </div>
+
+      <a
+        class="btn-primary"
+        href="https://github.com/M-adhav/AniRadar/releases/latest/download/AniRadar.apk"
+      >
+        Download AniRadar.apk
+      </a>
+    </section>
+
+    <footer>
+      <span>ANIRADAR · KAIRO STUDIOS</span>
+      <div class="footer-links">
+        <a href="https://meek-basbousa-7288bb.netlify.app" target="_blank" rel="noopener">Web app</a>
+        <a href="https://github.com/M-adhav/AniRadar/releases" target="_blank" rel="noopener">All releases</a>
+        <a href="https://github.com/M-adhav/AniRadar" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </main>
+</body>
+
+</html>
